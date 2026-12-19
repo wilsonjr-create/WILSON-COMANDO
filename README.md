@@ -1,7 +1,7 @@
 <div align="center">
   <img src="frontend/public/brand/wilson-comando.png" alt="Wilson Comando" width="132" />
   <h1>Wilson Comando</h1>
-  <p><strong>Institutional management · Local-first architecture · Human-controlled AI</strong></p>
+  <p><strong>Institutional management · Local & cloud editions · Human-controlled automation</strong></p>
   <p>A full-stack operations platform for school leadership and administrative coordination.</p>
   <img alt="Java 25" src="https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
   <img alt="Spring Boot 4" src="https://img.shields.io/badge/Spring%20Boot-4-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
@@ -12,6 +12,17 @@
 </div>
 
 > **Public portfolio edition.** This source snapshot is anonymized: no school identity, operational records, production passwords, administrator account, official portal destinations, or database exports are distributed. It is independent of the institutional installation.
+
+## Choose an edition
+
+| Edition | Runtime | Assistant | Source |
+| --- | --- | --- | --- |
+| Local (this branch) | Java 25, Spring Boot 4, Next.js 16, PostgreSQL 17 | Optional local Ollama model | [Local development](docs/LOCAL-DEVELOPMENT.md) |
+| Cloud (1.0.0) | Next.js 16 Route Handlers, Node.js 24, Vercel, Supabase Auth and PostgreSQL | Original rule-based Portuguese interpreter for event and personnel proposals; no external LLM | [Cloud source and README](https://github.com/wilsonjr-create/WILSON-COMANDO/tree/cloud/1.0.0) · [Cloud architecture, setup and validation](https://github.com/wilsonjr-create/WILSON-COMANDO/blob/cloud/1.0.0/docs/CLOUD-ARCHITECTURE.md) |
+
+The cloud edition was deployed and accepted on 19 December 2026. Its isolated validation passed **26/26 authentication checks**, **21/21 assistant checks** and **16/16 integration groups**, plus the Next.js build. The public cloud reference replaces operational portal configuration with generic, disabled-by-default destinations. It has no private environment configuration or real user records. The operational deployment is intentionally not linked; screenshots depict a disposable local demo, not production.
+
+The remaining sections of this README describe the original local edition and its independent verification evidence.
 
 ## Overview
 

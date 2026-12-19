@@ -1,0 +1,54 @@
+.escala-heading { margin-bottom:20px; }
+.escala-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.escala-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+.escala-tabs button { min-height:48px; padding:12px 20px; border:1px solid #dccece; background:#fff; border-radius:9px; color:#642037; font-weight:700; }
+.escala-tabs button.active { background:#791d35; border-color:#791d35; color:#fff; }
+.escala-feedback { margin-bottom:16px; }
+.escala-empty { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.escala-empty strong { font-size:18px; }
+.escala-empty p { margin:6px 0 0; color:#645a5e; }
+.escala-list,.escala-editor { padding:24px; }
+.escala-filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(180px,1fr); align-items:end; gap:16px; margin-bottom:20px; }
+.escala-period-controls,.escala-date { display:flex; align-items:end; gap:8px; flex-wrap:wrap; }
+.escala-date { flex-wrap:nowrap; }
+.escala-date .icon-button { margin-bottom:4px; }
+.escala-filters label,.escala-form label { display:grid; gap:7px; color:#30292b; font-weight:700; font-size:15px; }
+.escala-filters input:not([type=checkbox]),.escala-filters select,.escala-form input:not([type=checkbox]),.escala-form select,.escala-form textarea { min-width:0; width:100%; min-height:46px; background:white; border:1px solid #d8cfd0; border-radius:8px; padding:10px 12px; color:#252125; font:inherit; font-weight:400; }
+.escala-form textarea { resize:vertical; min-height:86px; }
+.escala-check,.escala-filters label.escala-check,.escala-form label.escala-check { display:flex; flex-direction:row; align-items:center; gap:9px; min-height:44px; }
+.escala-check input { width:20px; height:20px; accent-color:#791d35; }
+.escala-list-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.escala-militar-filter { grid-template-columns:minmax(200px,1fr) auto auto; }
+.escala-rows { display:grid; gap:11px; }
+.escala-row { text-align:left; width:100%; display:flex; align-items:center; gap:14px; padding:16px; border:1px solid #e4dedf; background:#fff; border-radius:10px; }
+.escala-row:hover { background:#fbf4f5; border-color:#bc8996; }
+.escala-row-icon { flex:none; width:46px; height:46px; display:grid; place-items:center; border-radius:10px; background:#f6e7eb; color:#951d38; }
+.escala-row-copy { flex:1; min-width:0; display:grid; gap:4px; }
+.escala-row-copy strong { font-size:16px; overflow-wrap:anywhere; }
+.escala-row-copy span,.escala-row-copy small { color:#62595c; font-size:14px; overflow-wrap:anywhere; }
+.escala-pill { flex:none; display:inline-flex; align-items:center; font-size:13px; font-weight:700; color:#725019; background:#f5ebd1; padding:7px 10px; border-radius:7px; }
+.escala-pill.active { color:#205b3d; background:#e9f5ee; }
+.escala-pill.inactive { color:#87223b; background:#fae9ef; }
+.escala-editor h2 { margin:16px 0 20px; font-size:24px; font-weight:800; }
+.escala-form fieldset { display:grid; gap:16px; border:0; padding:0; min-width:0; margin:18px 0; max-width:850px; }
+.escala-form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.escala-form fieldset:disabled input,.escala-form fieldset:disabled textarea,.escala-form input[readonly] { background:#f8f7f6; opacity:1; }
+.escala-detail-status { display:flex; align-items:center; gap:12px; flex-wrap:wrap; color:#65595e; }
+.escala-cancel-row { margin-top:20px; padding-top:17px; border-top:1px solid #e7dfe0; }
+.escala-confirm { margin-top:20px; padding:16px; border:1px solid #dfc2c6; background:#fcf1f3; color:#751a31; border-radius:9px; }
+.escala-confirm p { margin:8px 0 14px; }
+.escala-danger { min-height:46px; padding:12px 16px; background:#a01c35; color:#fff; border-radius:8px; font-weight:700; }
+.escala-editor button:disabled,.escala-heading button:disabled,.escala-list button:disabled { opacity:.55; cursor:not-allowed; }
+.escala-dashboard-list { display:grid; gap:0; }
+.escala-dashboard-row { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px 0; text-align:left; border-bottom:1px solid #ebe5e5; }
+.escala-dashboard-row:last-child { border-bottom:0; }
+.escala-dashboard-row span { display:grid; gap:5px; min-width:0; }
+.escala-dashboard-row strong { font-weight:700; overflow-wrap:anywhere; }
+.escala-dashboard-row small { font-size:13px; color:#6a6264; overflow-wrap:anywhere; }
+@media(max-width:850px) {
+ .escala-filters,.escala-militar-filter { grid-template-columns:1fr; }
+ .escala-list,.escala-editor { padding:17px; }
+ .escala-row { flex-wrap:wrap; gap:10px; }
+ .escala-row-copy { min-width:130px; }
+ .escala-form-row { grid-template-columns:1fr; }
+}

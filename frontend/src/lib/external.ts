@@ -1,4 +1,4 @@
-// Public edition: destinations are explicitly configured at build time, never by an end user.
+// Public edition: generic optional HTTPS destinations; no queries, credentials or fragments.
 export function configuredDestination(raw: string | undefined): { url: string | null; host: string } {
   const unavailable = { url: null, host: 'Não configurado' };
   if (!raw || raw.length > 2048 || raw.trim() !== raw || !raw.startsWith('https://') || /[\\\s]/.test(raw)) return unavailable;

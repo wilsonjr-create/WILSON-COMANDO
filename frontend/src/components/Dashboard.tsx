@@ -14,8 +14,9 @@ import PedagogicoModule from './PedagogicoModule';
 import ExternalAccess, { ExternalShortcut } from './ExternalAccess';
 import AssistenteModule from './AssistenteModule';
 import AuditoriaModule from './AuditoriaModule';
+import DocumentosModule from './DocumentosModule';
 import { PedagogicoError, pedagogicoResumo, type ResumoPedagogico } from '../lib/pedagogico';
-import { EscalaError, listEscalas, resumoHoje, type Escala, type ResumoHoje } from '../lib/escalas';
+import { EscalaError, listEscalas, resumoHoje, type Escala, type ResumoHoje, type MilitarForm } from '../lib/escalas';
 
 type Section = 'Visão geral' | 'Pautas e reuniões' | 'Agenda de eventos' | 'Escala de serviço' | 'Planejamento pedagógico' | 'Documentos' | 'Acessos externos' | 'Configurações';
 const newForm = (date: string): EventForm => ({ title: '', date, time: '08:00', endDate: '', endTime: '', category: 'EVENTO', place: '', description: '' });
@@ -67,10 +68,14 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
   const [pautaKey, setPautaKey] = useState(0);
   const [pautaDirty, setPautaDirty] = useState(false);
   const [pautaBusy, setPautaBusy] = useState(false);
+  const [militarDraft, setMilitarDraft] = useState<MilitarForm | undefined>();
+  const [escalaKey, setEscalaKey] = useState(0);
   const [escalaDirty, setEscalaDirty] = useState(false);
   const [escalaBusy, setEscalaBusy] = useState(false);
   const [pedagogicoDirty, setPedagogicoDirty] = useState(false);
   const [pedagogicoBusy, setPedagogicoBusy] = useState(false);
+  const [docsDirty, setDocsDirty] = useState(false);
+  const [docsBusy, setDocsBusy] = useState(false);
   const [pedagogicoSummary, setPedagogicoSummary] = useState<ResumoPedagogico | null>(null);
   const [pedagogicoSummaryError, setPedagogicoSummaryError] = useState(false);
   const currentYear = Number(today.slice(0, 4));
@@ -206,15 +211,17 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
   const currentDetail = detail;
   function refresh() { setLoading(true); setRevision(v => v + 1); }
   function canLeaveForms() {
-    return !pautaBusy && !escalaBusy && !pedagogicoBusy && (!(pautaDirty || escalaDirty || pedagogicoDirty) || window.confirm('Há alterações não salvas. Deseja sair sem salvar?'));
+    return !pautaBusy && !escalaBusy && !pedagogicoBusy && !docsBusy && (!(pautaDirty || escalaDirty || pedagogicoDirty || docsDirty) || window.confirm('Há alterações não salvas. Deseja sair sem salvar?'));
   }
   function navigate(next: Section) {
     if (!canLeaveForms()) return;
     setPautaTarget(null); setPautaKey(v => v + 1);
+    setMilitarDraft(undefined); setEscalaKey(v => v + 1);
     setSection(next); setDrawer(false); setSearch('');
   }
   function openPauta(event: EventItem) {
     if (!canLeaveForms()) return;
+    setMilitarDraft(undefined); setEscalaKey(v => v + 1);
     setPautaTarget(event); setPautaKey(v => v + 1); setSection('Pautas e reuniões');
     setDetail(null); setModal(null); setDrawer(false); setSearch('');
   }
@@ -230,6 +237,12 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
   function reviewAssistantForm(draft: EventForm) {
     setEditing(null); setDetail(null); setFormError('');
     setForm(draft); setModal('event');
+  }
+  function reviewAssistantMilitar(draft: MilitarForm) {
+    if (!canLeaveForms()) return;
+    setMilitarDraft(draft); setEscalaKey(v => v + 1); setSection('Escala de serviço');
+    setPautaTarget(null); setPautaKey(v => v + 1);
+    setDetail(null); setModal(null); setEditing(null); setDrawer(false); setSearch('');
   }
   function addMeeting() {
     addEvent();
@@ -287,15 +300,15 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
       <header className="topbar">
         <button className="icon-button mobile-menu" aria-label="Abrir menu" onClick={() => setDrawer(true)}><Icon name="menu" /></button>
         <div className="breadcrumbs">{section}</div>
-        {section !== 'Pautas e reuniões' && section !== 'Escala de serviço' && section !== 'Planejamento pedagógico' && section !== 'Acessos externos' && section !== 'Configurações' && <label className="search-field"><Icon name="search" size={19} /><input aria-label="Pesquisar compromissos" placeholder="Pesquisar compromissos..." value={search} onChange={e => { setSearch(e.target.value); if (e.target.value && section !== 'Visão geral' && section !== 'Agenda de eventos') setSection('Agenda de eventos'); }} /></label>}
+        {section !== 'Pautas e reuniões' && section !== 'Escala de serviço' && section !== 'Planejamento pedagógico' && section !== 'Acessos externos' && section !== 'Configurações' && section !== 'Documentos' && <label className="search-field"><Icon name="search" size={19} /><input aria-label="Pesquisar compromissos" placeholder="Pesquisar compromissos..." value={search} onChange={e => { setSearch(e.target.value); if (e.target.value && section !== 'Visão geral' && section !== 'Agenda de eventos') setSection('Agenda de eventos'); }} /></label>}
         <button className="icon-button notifications" aria-label={loadedMonth ? `${alerts.length} alertas de eventos` : 'Alertas de eventos'} onClick={() => setModal('alerts')}><Icon name="bell" /><span>{loadedMonth ? alerts.length : '—'}</span></button>
-        <div className="profile"><span className="profile-dot">{profile.nome.slice(0, 1).toUpperCase()}</span><strong>{profile.nome}</strong></div><button className="auth-logout" onClick={guardedLogout} disabled={loggingOut || pautaBusy || escalaBusy || pedagogicoBusy}>{loggingOut ? "Saindo..." : "Sair"}</button>
+        <div className="profile"><span className="profile-dot">{profile.nome.slice(0, 1).toUpperCase()}</span><strong>{profile.nome}</strong></div><button className="auth-logout" onClick={guardedLogout} disabled={loggingOut || pautaBusy || escalaBusy || pedagogicoBusy || docsBusy}>{loggingOut ? "Saindo..." : "Sair"}</button>
       </header>
 
       <main className="content">
         {authMessage && <div role="alert" className="auth-feedback error auth-dashboard-error">{authMessage}</div>}
         {notice && <div className="notice" role="status"><Icon name="check" size={20} />{notice}<button className="icon-button" aria-label="Dispensar aviso" onClick={() => setNotice('')}><Icon name="close" size={18} /></button></div>}
-        {section !== 'Planejamento pedagógico' && section !== 'Acessos externos' && section !== 'Configurações' && <><div className="agenda-toolbar"><span>{dateLabel(today)} · Horário de Brasília</span><button className="secondary" onClick={refresh} disabled={loading}>{loading ? 'Atualizando...' : 'Atualizar agenda'}</button></div>
+        {section !== 'Planejamento pedagógico' && section !== 'Acessos externos' && section !== 'Configurações' && section !== 'Documentos' && <><div className="agenda-toolbar"><span>{dateLabel(today)} · Horário de Brasília</span><button className="secondary" onClick={refresh} disabled={loading}>{loading ? 'Atualizando...' : 'Atualizar agenda'}</button></div>
         {agendaError && <div role="alert" className="auth-feedback error agenda-error">{agendaError} <button className="text-button" onClick={refresh} disabled={loading}>Tentar novamente</button></div>}
         {loading && !loadedMonth && <p role="status" className="agenda-progress">Carregando compromissos...</p>}</>}
         {section === 'Visão geral' ? <>
@@ -323,12 +336,13 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
           events={events} month={month} monthLoading={monthLoading} monthUnavailable={monthUnavailable}
           onMonth={selectDate} onNewMeeting={addMeeting} onSessionExpired={onSessionExpired}
           onDirtyChange={setPautaDirty} onBusyChange={setPautaBusy} initialEvent={pautaTarget}/>
-        : section === 'Escala de serviço' ? <EscalasModule onSessionExpired={onSessionExpired} onChanged={refresh} onDirtyChange={setEscalaDirty} onBusyChange={setEscalaBusy}/>
+        : section === 'Escala de serviço' ? <EscalasModule key={escalaKey} initialMilitar={militarDraft} onSessionExpired={onSessionExpired} onChanged={refresh} onDirtyChange={setEscalaDirty} onBusyChange={setEscalaBusy}/>
         : section === 'Planejamento pedagógico' ? <PedagogicoModule onSessionExpired={onSessionExpired} onChanged={refresh} onDirtyChange={setPedagogicoDirty} onBusyChange={setPedagogicoBusy}/>
         : section === 'Agenda de eventos' ? <>
           <div className="page-heading"><div><h1>{section}</h1><p>Selecione um mês para consultar e organizar os compromissos da unidade.</p></div><button className="primary" onClick={addEvent}><Icon name="plus" /> Novo evento</button></div>
           <div className="agenda-grid"><Panel title="Calendário" icon="calendar"><Calendar events={events} selected={selected} onSelect={selectDate}/></Panel><Panel title="Compromissos cadastrados" icon="users">{monthLoading ? <p className="empty">Carregando mês...</p> : monthUnavailable ? <p className="empty">Não foi possível carregar o mês.</p> : eventList(visibleEvents)}</Panel></div>
-        </> : section === 'Acessos externos' ? <ExternalAccess/>
+        </> : section === 'Documentos' ? <DocumentosModule onSessionExpired={onSessionExpired} onBusyChange={setDocsBusy} onDirtyChange={setDocsDirty}/>
+        : section === 'Acessos externos' ? <ExternalAccess/>
         : section === 'Configurações' ? <>
           <div className="page-heading"><div><h1>Configurações</h1><p>Personalize a experiência do painel.</p></div></div>
           <Panel title="Acessibilidade visual" icon="settings"><label className="setting-row"><span><strong>Chamas animadas</strong><small>Desative o movimento do fundo quando desejar.</small></span><input type="checkbox" checked={motion} onChange={e => setMotion(e.target.checked)} /></label></Panel>
@@ -340,7 +354,7 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
       </main>
     </div>
 
-    {modal === 'assistant' ? <AssistenteModule onClose={closeDialog} onSessionExpired={onSessionExpired} onReview={reviewAssistantForm} onManual={addEvent}/>
+    {modal === 'assistant' ? <AssistenteModule onClose={closeDialog} onSessionExpired={onSessionExpired} onReview={reviewAssistantForm} onReviewMilitar={reviewAssistantMilitar} onManual={addEvent}/>
     : (modal || detail) && <div className="modal-backdrop" onClick={closeDialog}><section role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="dialog" onClick={e => e.stopPropagation()}>
       <header><h2 id="dialog-title">{detail ? detail.title : modal === 'event' ? (editing ? 'Editar evento' : 'Novo evento') : 'Alertas de agenda'}</h2><button autoFocus className="icon-button" aria-label="Fechar janela" disabled={saving} onClick={closeDialog}><Icon name="close"/></button></header>
       {currentDetail ? <div className="dialog-body">
@@ -349,7 +363,7 @@ export default function Dashboard({ profile, logout, loggingOut, authMessage, on
         <p><strong>Local:</strong> {currentDetail.place || 'A definir'}</p><p><strong>Categoria:</strong> {currentDetail.type}</p>
         <p><strong>Situação:</strong> <span className={'agenda-status ' + currentDetail.situacao.toLowerCase()}>{statusLabels[currentDetail.situacao]}</span></p>
         {currentDetail.descricao && <p className="agenda-description"><strong>Descrição:</strong> {currentDetail.descricao}</p>}
-        {isMeeting(currentDetail.categoria) && <button className="secondary" disabled={saving || pautaBusy || escalaBusy || pedagogicoBusy} onClick={() => openPauta(currentDetail)}>Abrir pauta e ata</button>}
+        {isMeeting(currentDetail.categoria) && <button className="secondary" disabled={saving || pautaBusy || escalaBusy || pedagogicoBusy || docsBusy} onClick={() => openPauta(currentDetail)}>Abrir pauta e ata</button>}
         {formError && <p className="auth-feedback error" role="alert">{formError}</p>}
         {currentDetail.situacao === 'AGENDADO' && (confirmCancel ? <div className="agenda-confirm">
           <p><strong>Cancelar este compromisso?</strong> Ele será retirado dos alertas e permanecerá no histórico.</p>

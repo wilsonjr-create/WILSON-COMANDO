@@ -7,6 +7,7 @@ import { blankEscala, blankMilitar, cancelEscala, escalaCampos, escalaLabel, Esc
 import './escalas.css';
 
 type Props = {
+  initialMilitar?: MilitarForm;
   onSessionExpired: () => void; onChanged: () => void;
   onDirtyChange: (dirty: boolean) => void; onBusyChange: (busy: boolean) => void;
 };
@@ -20,8 +21,8 @@ function matches(text: string, query: string) {
   return text.toLocaleLowerCase('pt-BR').includes(query.trim().toLocaleLowerCase('pt-BR'));
 }
 
-export default function EscalasModule({ onSessionExpired, onChanged, onDirtyChange, onBusyChange }: Props) {
-  const [tab, setTab] = useState<'escala' | 'militares'>('escala');
+export default function EscalasModule({ onSessionExpired, onChanged, onDirtyChange, onBusyChange, initialMilitar }: Props) {
+  const [tab, setTab] = useState<'escala' | 'militares'>(initialMilitar ? 'militares' : 'escala');
   const [date, setDate] = useState(() => localParts(new Date()).date);
   const [mode, setMode] = useState<'day' | 'month'>('day');
   const [query, setQuery] = useState('');
@@ -33,10 +34,10 @@ export default function EscalasModule({ onSessionExpired, onChanged, onDirtyChan
   const [loadedKey, setLoadedKey] = useState('');
   const [failedKey, setFailedKey] = useState('');
   const [loadError, setLoadError] = useState('');
-  const [editor, setEditor] = useState<Editor | null>(null);
-  const [militarForm, setMilitarForm] = useState<MilitarForm>(blankMilitar);
+  const [editor, setEditor] = useState<Editor | null>(initialMilitar ? { kind: 'militar', value: null } : null);
+  const [militarForm, setMilitarForm] = useState<MilitarForm>(() => initialMilitar ? { ...initialMilitar } : blankMilitar());
   const [scaleForm, setScaleForm] = useState<EscalaForm>(() => blankEscala(date));
-  const [baseline, setBaseline] = useState('');
+  const [baseline, setBaseline] = useState(() => initialMilitar ? JSON.stringify(blankMilitar()) : '');
   const [busy, setBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [error, setError] = useState('');

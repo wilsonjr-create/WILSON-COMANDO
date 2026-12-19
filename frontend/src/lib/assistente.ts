@@ -5,7 +5,7 @@ export async function proporEvento(mensagem: string, signal?: AbortSignal): Prom
   if (!pedido || pedido.length > LIMITE_PEDIDO) throw new AssistenteError(400, mensagemErro(400));
   const base = { cache: 'no-store' as const, credentials: 'same-origin' as const };
   const csrfSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(12000)]) : AbortSignal.timeout(12000);
-  const propostaSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(105000)]) : AbortSignal.timeout(105000);
+  const propostaSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(12000)]) : AbortSignal.timeout(12000);
   try {
     const csrfResponse = await fetch('/api/v1/auth/csrf', { ...base, signal: csrfSignal });
     if (!csrfResponse.ok) throw new AssistenteError(csrfResponse.status, mensagemErro(csrfResponse.status));

@@ -3,7 +3,9 @@ import { CATEGORIES, localParts, type Category, type EventForm } from './agenda'
 export const LIMITE_PEDIDO = 600;
 export const ASSISTENTE_ENDPOINT = '/api/v1/assistente/proposta-evento';
 export type PropostaEvento = { titulo: string; categoria: Category; inicio: string; fim: string | null; local: string | null };
+export type PropostaMilitar = { nome: string; postoGraduacao: string; ativo: true };
 export type RespostaAssistente =
+  | { situacao: 'PROPOSTA_MILITAR'; mensagem: string; proposta: PropostaMilitar }
   | { situacao: 'PROPOSTA'; mensagem: string; proposta: PropostaEvento }
   | { situacao: 'PRECISA_ESCLARECER' | 'FORA_ESCOPO'; mensagem: string; proposta: null };
 
@@ -37,11 +39,18 @@ function minutoUtc(value: unknown): value is string {
   return Number.isFinite(millis) && new Date(millis).toISOString().slice(0, 19) === value.slice(0, 19);
 }
 export function validarResposta(data: unknown): RespostaAssistente {
-  if (!objeto(data) || !['PROPOSTA', 'PRECISA_ESCLARECER', 'FORA_ESCOPO'].includes(String(data.situacao))
+  if (!objeto(data) || !['PROPOSTA', 'PROPOSTA_MILITAR', 'PRECISA_ESCLARECER', 'FORA_ESCOPO'].includes(String(data.situacao))
     || typeof data.mensagem !== 'string' || !data.mensagem.trim() || data.mensagem.length > 500) return invalida();
   if (data.situacao === 'PRECISA_ESCLARECER' || data.situacao === 'FORA_ESCOPO') {
     if (data.proposta !== null) return invalida();
     return { situacao: data.situacao, mensagem: data.mensagem, proposta: null };
+  }
+  if (data.situacao === 'PROPOSTA_MILITAR') {
+    const p = data.proposta;
+    if (!objeto(p) || Object.keys(p).length !== 3 || !textoEvento(p.nome) || p.nome.length > 120 ||
+      !textoEvento(p.postoGraduacao) || p.postoGraduacao.length > 60 || p.ativo !== true) return invalida();
+    return { situacao: 'PROPOSTA_MILITAR', mensagem: data.mensagem,
+      proposta: { nome: p.nome.trim(), postoGraduacao: p.postoGraduacao.trim(), ativo: true } };
   }
   if (data.situacao !== 'PROPOSTA') return invalida();
   const p = data.proposta;

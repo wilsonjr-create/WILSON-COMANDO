@@ -1,7 +1,7 @@
 export const AUDITORIA_ENDPOINT = '/api/v1/auditoria';
 export const MODULOS = {
   AGENDA: 'Agenda de eventos', PAUTAS: 'Pautas e atas', MILITARES: 'Militares',
-  ESCALAS: 'Escala de serviço', PEDAGOGICO: 'Planejamento pedagógico',
+  ESCALAS: 'Escala de serviço', PEDAGOGICO: 'Planejamento pedagógico', DOCUMENTOS: 'Documentos',
 } as const;
 export const ACOES = {
   CADASTRAR: 'Cadastro', ATUALIZAR: 'Alteração', CANCELAR: 'Cancelamento',

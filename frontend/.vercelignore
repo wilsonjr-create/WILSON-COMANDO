@@ -1,0 +1,12 @@
+.env
+.env.*
+.vercel
+.git
+node_modules
+.next
+*.log
+*.pem
+*.cer
+*.key
+tests
+*.tsbuildinfo

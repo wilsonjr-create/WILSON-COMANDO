@@ -103,7 +103,7 @@ export default function AuthGate() {
           <p>Aguarde um momento.</p>
         </div> : screen === 'unavailable' ? <div className="auth-state">
           <h2>Sistema indisponível</h2>
-          <p>Não foi possível conectar ao servidor. Verifique se o backend está iniciado.</p>
+          <p>Não foi possível conectar ao servidor. Confira sua conexão e tente novamente.</p>
           <button className="auth-submit" onClick={() => { setScreen('checking'); setRetry(value => value + 1); }}>Tentar novamente</button>
         </div> : screen === 'forbidden' ? <div className="auth-state">
           <h2>Acesso restrito</h2>

@@ -5,7 +5,7 @@
   <p>Next.js 16 · React · Node.js 24 · Supabase Auth · PostgreSQL 17 · Vercel</p>
 </div>
 
-This branch is the anonymized source reference for the cloud edition of Wilson Comando, a Portuguese-language personal organizer designed around school leadership workflows. The original Java/Spring Boot application remains available on [main](../../tree/main), with its own local installation and engineering evidence.
+This branch is the anonymized source reference for the cloud edition of Wilson Comando, a Portuguese-language personal organizer designed around school leadership workflows. The original Java/Spring Boot application remains available on [main](https://github.com/wilsonjr-create/WILSON-COMANDO/tree/main), with its own local installation and engineering evidence.
 
 **Privacy boundary:** the operational deployment is not a public demo. No production project identifiers, credentials, real portal destinations, user identities, operational documents or database exports are included. The public edition uses generic, disabled-by-default external portals.
 

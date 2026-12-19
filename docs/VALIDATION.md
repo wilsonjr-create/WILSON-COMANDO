@@ -38,9 +38,9 @@ The anonymized frontend passed a production build and nine contract suites in a 
 | Nine frontend/proxy contract suites on the actual public checkout | 312/312 PASS |
 | Maven integration tests on an independent disposable PostgreSQL database | 150/150 PASS; 0 failures, errors or skipped |
 | Flyway V1–V7 confirmed in the disposable database and cleanup | PASS |
-| Interactive public demo and portfolio screenshots | Pending |
+| Isolated public demo and portfolio screenshots | PASS — local sign-in at localhost; actual desktop, tablet and mobile captures with empty demo data |
 | Repository reuse license | No license selected; public source for review |
-| Human review of the public Git index before push | Pending |
+| Public Git index before push | 146 staged blobs checked against reviewed bytes; user-approved public push confirmed (not an exhaustive manual security audit) |
 
 The Windows run concluded with `PUBLIC SOURCE VERIFICATION PASSED`. Contract suite results:
 

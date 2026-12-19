@@ -75,7 +75,7 @@ To start an empty, disposable local demo:
 node scripts/verify-local.cjs --demo
 ```
 
-The demo provides a temporary account and uses ports **13010** (UI) and **18085** (backend). It provisions PostgreSQL on a separate random loopback port. The command prints the temporary sign-in details only in the local terminal. Use fictional data; stopping the demo destroys its disposable database. The optional AI service is disabled during this demo.
+The demo provides a temporary account and uses ports **13010** (UI) and **18085** (backend). Open the browser at `http://localhost:13010` to sign in. It provisions PostgreSQL on a separate random loopback port. The command prints the temporary sign-in details only in the local terminal. Use fictional data; stopping the demo destroys its disposable database. The optional AI service is disabled during this demo.
 
 See [Local development](docs/LOCAL-DEVELOPMENT.md) for prerequisites, verification and limitations.
 

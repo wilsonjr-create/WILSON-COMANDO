@@ -207,7 +207,7 @@ async function demo(logDir){
     await readyHttp('http://127.0.0.1:'+back+'/actuator/health',children,120,async r=>(await r.json()).status==='UP'&&dbQuery(db.id,"SELECT count(*) FROM wc.usuarios WHERE login='demo' AND perfil='COMANDANTE' AND ativo")==='1');
     const frontend=startChild(logDir,'demo-frontend',process.execPath,[path.join(frontDir,'node_modules','next','dist','bin','next'),'start','--hostname','127.0.0.1','--port',String(front)],frontDir,frontEnv);children.push(frontend);
     await readyHttp('http://127.0.0.1:'+front,children,60);
-    console.log('PASS | Fresh demo running at http://127.0.0.1:'+front);
+    console.log('PASS | Fresh demo running at http://localhost:'+front);
     console.log('Disposable demo login: demo');
     console.log('Temporary demo password (valid only for this disposable database): '+password);
     console.log('Use fictional data only. Ctrl+C stops the demo and deletes its disposable database.');

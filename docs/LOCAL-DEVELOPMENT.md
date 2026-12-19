@@ -44,7 +44,7 @@ node scripts/verify-local.cjs --demo
 
 This is a development demonstration, not an installer for actual school data. It builds the application from the public checkout, provisions a fresh database with restricted roles, creates one temporary commander account, and starts the UI at:
 
-- Frontend: `http://127.0.0.1:13010`
+- Frontend: `http://localhost:13010` (use this hostname for sign-in; the frontend's same-origin check rejected the numeric loopback address in the verified Windows setup).
 - Backend health: `http://127.0.0.1:18085/actuator/health`
 
 The terminal displays the generated temporary login and password. Never paste them into an issue, README, screenshot, or shared chat. Create fictional records only. Press Ctrl+C in the demo terminal to shut down its own processes and remove its disposable container and volume. All demonstration records are intended to disappear.
